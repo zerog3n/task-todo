@@ -14,7 +14,7 @@
     --bg-card: hsl(215 27% 27% / 1);
     --bg-card-hover: hsl(215 27% 30% / 1);
     --bg-column-heading: #4ade80;
-    --title-column-heading: hsl(142 69% 25% / 1);
+    --title-column-heading: hsl(142deg 55.49% 39.83%);
     --text-primary: #eaeaea;
     --text-secondary: hsl(214deg 24.48% 64.62%);
     --text-placeholder: #79889b;
@@ -31,15 +31,7 @@
 }
 
 body {
-    font-family:
-        'Vend Sans',
-        -apple-system,
-        BlinkMacSystemFont,
-        'Segoe UI',
-        Roboto,
-        Oxygen,
-        Ubuntu,
-        sans-serif;
+    font-family: 'Vend Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     height: 100vh;
@@ -86,9 +78,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition:
-        background 0.2s,
-        transform 0.1s;
+    transition: background 0.2s, transform 0.1s;
 }
 
 .toolbar-actions button:hover {
@@ -123,7 +113,10 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: var(--title-column-heading);
+    /* color: #7fa6da; */
     background: var(--bg-column-heading);
+    /* background: #246cb2; */
     border-bottom: 0px solid var(--accent-hover);
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
@@ -133,13 +126,14 @@ body {
     font-size: 1rem;
     font-weight: 600;
     text-transform: uppercase;
-    color: var(--title-column-heading);
 }
 
 .task-count {
-    background: var(--bg-card);
-    padding: 0.25rem 0.5rem;
-    border-radius: 12px;
+    background: hsl(203.61deg 98.17% 57.06%);
+    background: var(--title-column-heading);
+    color: var(--text-primary);
+    padding: 0.25rem 1.5rem;
+    border-radius: 80px;
     font-size: 0.75rem;
     font-weight: 600;
 }
@@ -162,9 +156,7 @@ body {
     padding: 2rem;
     margin-bottom: 0.5rem;
     cursor: grab;
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
     border-left: 12px solid var(--priority-medium);
 }
 

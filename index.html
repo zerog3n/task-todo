@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Day Planner</title>
+        <link rel="stylesheet" href="main.css" />
+    </head>
+    <body>
+        <div class="app">
+            <header class="toolbar">
+                <h1>Day Plan</h1>
+                <div class="toolbar-actions">
+                    <button id="add-task-btn" title="Add Task">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                        </svg>
+                    </button>
+                    <button id="import-btn" title="Import">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z" />
+                        </svg>
+                    </button>
+                    <button id="export-btn" title="Export">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                        </svg>
+                    </button>
+                    <button id="clear-btn" title="Clear All">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                        </svg>
+                    </button>
+                </div>
+                <input type="file" id="import-file" accept=".json" hidden />
+            </header>
+
+            <main class="board">
+                <div class="column" data-status="todo">
+                    <div class="column-header">
+                        <h2>To Do</h2>
+                        <span class="task-count" data-count="todo">0</span>
+                    </div>
+                    <div class="task-list" data-status="todo"></div>
+                </div>
+
+                <div class="column" data-status="in-progress">
+                    <div class="column-header">
+                        <h2>In Progress</h2>
+                        <span class="task-count" data-count="in-progress">0</span>
+                    </div>
+                    <div class="task-list" data-status="in-progress"></div>
+                </div>
+
+                <div class="column" data-status="done">
+                    <div class="column-header">
+                        <h2>Done</h2>
+                        <span class="task-count" data-count="done">0</span>
+                    </div>
+                    <div class="task-list" data-status="done"></div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Add/Edit Task Modal -->
+        <div id="task-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="modal-title">Add Task</h3>
+                <form id="task-form">
+                    <input type="hidden" id="task-id" />
+                    <div class="form-group">
+                        <label for="task-title">Title</label>
+                        <input type="text" id="task-title" required placeholder="Enter task title" />
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description" rows="3" placeholder="Enter description (optional)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due-date">Due Date</label>
+                        <input type="date" id="task-due-date" />
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>

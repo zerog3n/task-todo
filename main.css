@@ -69,7 +69,7 @@ body {
 }
 
 .toolbar-actions button {
-    background: var(--bg-button);
+    background: hsl(194deg 100% 82% / 8%);
     border: none;
     color: var(--text-primary);
     padding: 0.5rem;
